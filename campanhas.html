@@ -403,7 +403,7 @@
     var w;
     try{w=new WebSocket((location.protocol==="https:"?"wss:":"ws:")+"//"+location.host)}catch(e){gErr("Não foi possível conectar.");return}
     net=w;
-    w.onopen=function(){w.send(JSON.stringify(first))};
+    w.onopen=async function(){var tok=await window.pegarToken();w.send(JSON.stringify(Object.assign({},first,{tok:tok})))};
     w.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}onMsg(m)};
     w.onclose=function(){
       if(net!==w||leaving)return;
