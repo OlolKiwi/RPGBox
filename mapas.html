@@ -165,8 +165,6 @@
     </div>
     <div id="gnew" style="display:none">
       <p class="muted">Você vira o mestre e recebe um código pra passar aos jogadores.</p>
-      <label for="gmc">Código de mestre</label>
-      <input type="password" id="gmc" autocomplete="off" maxlength="64">
       <button class="btn main" id="gdonew" style="width:100%">Criar sala</button>
     </div>
     <p id="gerr" class="gerr"></p>
@@ -949,7 +947,7 @@ function connect(first){
  var w;
  try{w=new WebSocket((location.protocol==="https:"?"wss:":"ws:")+"//"+location.host)}catch(e){gErr("Não foi possível conectar ao servidor.");return}
  net=w;
- w.onopen=function(){w.send(JSON.stringify(first))};
+ w.onopen=async function(){var tok=await window.pegarToken();w.send(JSON.stringify(Object.assign({},first,{tok:tok})))};
  w.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(x){return}onMsg(m);onMsg2(m);onMsg3(m)};
  w.onclose=function(){
   if(net!==w||leaving)return;
@@ -1102,7 +1100,7 @@ el("gdojoin").addEventListener("click",function(){
  if(!/^[A-Z0-9]{6}$/.test(c)){gErr("O código tem 6 letras ou números.");return}
  start({t:"join",room:c,name:n});
 });
-el("gdonew").addEventListener("click",function(){var n=nameOk();if(!n)return;var mc=el("gmc").value;if(!mc){gErr("Digite o código de mestre.");return}start({t:"create",name:n,mc:mc});});
+el("gdonew").addEventListener("click",function(){var n=nameOk();if(!n)return;start({t:"create",name:n});});
 el("gsolo").addEventListener("click",function(){setRole("solo");showGate(false)});
 function bootGate(){
  setRole("solo");
