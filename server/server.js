@@ -8,7 +8,9 @@ const MIME={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",
 const share=require("./compartilhar")();
 
 const admin=require("firebase-admin");
-admin.initializeApp({projectId:"rpgbox-e616b"});
+const SA=JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT||"null");
+admin.initializeApp(SA?{credential:admin.credential.cert(SA),projectId:"rpgbox-e616b"}:{projectId:"rpgbox-e616b"});
+const ehMestre=async u=>{if(!u)return false;try{const d=await admin.firestore().doc("mestres/"+u).get();return d.exists&&d.data().ativo===true}catch(e){console.error("ehMestre",e.message);return false}};
 const uidOf=async t=>{try{return(await admin.auth().verifyIdToken(String(t||""))).uid}catch(e){return null}};
 const ACC_FILE=path.join(DATA_DIR,"contas.json"),MAX_CREATE=2,MAX_JOIN=4;
 let ACC={};try{ACC=JSON.parse(fs.readFileSync(ACC_FILE,"utf8"))}catch(e){}
@@ -130,10 +132,8 @@ function handle(ws,m,raw){
   if(room&&!same(room.key,m.key))return send(ws,{t:"error",m:"Essa sala já existe com outro mestre."});
   if(room&&!claimCreate(ws.uid,room.code))return send(ws,{t:"error",m:"Você já criou "+MAX_CREATE+" campanhas. Exclua uma para criar outra."});
   if(!room){
-       if(!(want&&typeof m.key==="string"&&same(m.key,sign(want)))){
-    if(blocked(ws.ip))return send(ws,{t:"error",m:"Muitas tentativas. Aguarde alguns minutos."});
-    if(!MASTER||!same(m.mc||"",MASTER)){fail(ws.ip);return send(ws,{t:"error",m:"Código de mestre inválido."})}
-   }
+       if(!(want&&typeof m.key==="string"&&same(m.key,sign(want)))&&!ws.mestre)
+         return send(ws,{t:"error",m:"Sua conta não tem permissão para criar campanhas."});
    if(rooms.size>=MAX_ROOMS)return send(ws,{t:"error",m:"O servidor está com salas demais. Tente mais tarde."});
    const code=want||newCode();
    if(!claimCreate(ws.uid,code))return send(ws,{t:"error",m:"Você já criou "+MAX_CREATE+" campanhas. Exclua uma para criar outra."});
@@ -273,7 +273,7 @@ wss.on("connection",(ws,req)=>{
   const raw=data.toString();let m;
   try{m=JSON.parse(raw)}catch(e){return}
   if(!m||typeof m.t!=="string")return;
-  if(typeof m.tok==="string"&&m.tok)uidOf(m.tok).then(u=>{ws.uid=u;handle(ws,m,raw)});
+  if(typeof m.tok==="string"&&m.tok)uidOf(m.tok).then(async u=>{ws.uid=u;ws.mestre=m.t==="create"&&await ehMestre(u);handle(ws,m,raw)});
   else handle(ws,m,raw);
  });
  ws.on("close",()=>leave(ws));
