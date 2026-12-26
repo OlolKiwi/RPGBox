@@ -6,12 +6,12 @@
 <title>RPGBox</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"> 
-<script type="module" src="fichas-nuvem.js"></script>
-<script src="fichas.js"></script> 
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<script src="fichas.js"></script>
+<script src="camps.js"></script>
 </head>
 <body>
-
 <header class="glass" id="top">
   <div class="logo">
     <i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 12 3 7M12 12l9-5M12 12v10"/></svg></i>
@@ -20,7 +20,7 @@
   <nav aria-label="Áreas do site">
     <a href="#fichas" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Fichas</a>
     <a href="mapas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapas</a>
-    <a href="campanhas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Campanhas</a>
+    <a href="#campanhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Campanhas</a>
   </nav>
   <button class="gear" id="gear" aria-label="Configurações" aria-expanded="false" aria-controls="panel">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -47,49 +47,57 @@
     </div>
     <h3>Matiz personalizado</h3>
     <input type="range" id="hue" min="0" max="360" value="265" aria-label="Matiz">
-    <h3>Transparência do vidro</h3>
-    <input type="range" id="glass" min="3" max="20" value="7" aria-label="Transparência do vidro">
-    <h3>Desfoque do vidro</h3>
-    <input type="range" id="blur" min="0" max="32" value="18" aria-label="Desfoque do vidro">
     <button class="reset" id="reset">Restaurar padrão</button>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <h1>Sua mesa está pronta.</h1>
-    <p>Abra uma ficha, prepare um mapa ou monte o soundpad da próxima sessão.</p>
+    <div>
+      <h1>Sua mesa está pronta.</h1>
+      <p>Suas fichas, campanhas e mapas num só lugar.</p>
+    </div>
+    <div class="qa">
+      <button class="btn" type="button" id="qa-ficha">Nova ficha</button>
+      <a class="btn ghost" href="campanhas.html?nova=1">Nova campanha</a>
+      <a class="btn ghost" href="mapas.html">Abrir mapas</a>
+    </div>
   </section>
 
-  <section class="areas">
-    <a class="area glass" href="#fichas">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
-      <h2>Fichas</h2><span>Crie e edite fichas personalizadas dos personagens.</span>
-    </a>
-    <a class="area glass" href="mapas.html">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div>
-      <h2>Mapas</h2><span>Monte cenas com tokens, grid e névoa.</span>
-    </a>
-    <a class="area glass" href="campanhas.html">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-      <h2>Campanhas</h2><span>Mestre e jogadores: fichas, rolagens e investigação em tempo real.</span>
-    </a>
-  </section>
-
-  <div class="section-head" id="fichas">
-    <h2>Fichas recentes</h2>
-    <a class="chip" href="ficha.html">Ver todas as fichas</a>
+  <div class="sec" id="fichas">
+    <h2>Minhas fichas</h2><span class="n" id="fcount"></span>
+    <button class="plus" type="button" id="fplus" aria-label="Nova ficha">+</button>
   </div>
+  <p class="sub-t">Só as fichas que você criou neste dispositivo. Toque numa para editar.</p>
   <div class="cards" id="cards"></div>
-  <div class="section-head" id="mapas">
-    <h2>Mapas</h2>
+
+  <div class="sec" id="campanhas">
+    <h2>Minhas campanhas</h2>
+    <a class="plus" href="campanhas.html?nova=1" aria-label="Criar nova campanha">+</a>
   </div>
-  <div class="empty glass">
-    <p>Você ainda não abriu nenhum mapa nesta sessão.</p>
-    <button class="btn" type="button">Carregar mapa do computador</button>
+  <p class="sub-t">As mesas que você mestra e as que joga. Elas aparecem aqui depois de abertas uma vez neste dispositivo.</p>
+  <div class="camps">
+    <section class="cg glass" aria-labelledby="h-gm">
+      <h3 id="h-gm">Mestre <em id="n-gm">0</em></h3>
+      <p class="d">Campanhas que você criou.</p>
+      <div id="l-gm" style="display:grid;gap:8px"></div>
+    </section>
+    <section class="cg glass" aria-labelledby="h-pl">
+      <h3 id="h-pl">Jogador <em id="n-pl">0</em></h3>
+      <p class="d">Campanhas em que você joga.</p>
+      <div id="l-pl" style="display:grid;gap:8px"></div>
+      <form class="joinrow" id="joinf">
+        <input id="jcode" maxlength="6" placeholder="Código da campanha" aria-label="Código da campanha" autocomplete="off">
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </section>
   </div>
 
-
+  <div class="sec" id="mapas"><h2>Mapas</h2></div>
+  <div class="mapcta glass">
+    <div><h3>Cenas, tokens e névoa</h3><p>Abra uma imagem, posicione os personagens e conduza a sessão.</p></div>
+    <a class="btn" href="mapas.html">Abrir mapas</a>
+  </div>
 </main>
 
 <script>
@@ -138,15 +146,12 @@
 (function(){
  var box=document.getElementById("cards");
  var OKA=/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/;
-
  var SYS=[
  {k:"",n:"Ficha universal",tag:"Universal",d:"Monte do zero: atributos, recursos, perícias e rolagens livres. Serve pra qualquer sistema.",page:"ficha.html",name:"Novo personagem"},
  {k:"op",n:"Ordem Paranormal RPG",tag:"Ordem Paranormal",d:"Livro oficial v1.3: classes, NEX, PV, PE, Sanidade e perícias.",page:"ficha_op.html",name:"Novo agente"},
  {k:"ordem",n:"Ordem (playtest 0.1)",tag:"Ordem (playtest)",d:"Profiles, origens, atributos em dados e árvore de habilidades.",page:"ficha_ordem.html",name:"Novo agente"},
  {k:"sentim",n:"Sentimentalism RPG",tag:"Sentimentalism",d:"Sonhos, emoções e segredos, com o visual mudando conforme a emoção.",page:"ficha_sentim.html",name:"Novo personagem"},
- {k:"jojo",n:"JoJo Bizarre Adventure",tag:"JoJo (Stands)",d:"Atributos E-A, Stands com foto e habilidades, vigor e energia.",page:"ficha_jojo.html",name:"Novo personagem"},
- {k:"coc",n:"Chamado de Cthulhu 7ª ed.",tag:"Chamado de Cthulhu",d:"Características, perícias do livro, sanidade, combate e rolagens com níveis de sucesso.",page:"ficha_cthulhu.html",name:"Novo investigador"},
- {k:"red",n:"Cyberpunk RED",tag:"Cyberpunk RED",d:"Stats, habilidades, HP, Humanidade, cyberware e rolagens com crítico.",page:"ficha_red.html",name:"Novo edgerunner"},
+ {k:"jojo",n:"JoJo Bizarre Adventure",tag:"JoJo (Stands)",d:"Atributos E-A, Stands com foto e habilidades, vigor e energia.",page:"ficha_jojo.html",name:"Novo personagem"}
 ];
 function sysOf(d){var k=d&&d.sys||"";return SYS.filter(function(s){return s.k===k})[0]||SYS[0]}
 function pickSys(){
@@ -173,15 +178,18 @@ function pickSys(){
  ov.appendChild(bx);document.body.appendChild(ov);bx.querySelector("button").focus();
 }
 
+ 
  function render(){
   box.textContent="";
   var list=FICHAS.list();
+  document.getElementById("fcount").textContent=list.length+"/"+FICHAS.MAX;
   list.forEach(function(f,i){
    var c=document.createElement("div");c.className="card glass";
-   var a=document.createElement("a");a.className="open";a.href="ficha.html?id="+f.id;a.setAttribute("aria-label","Abrir "+f.name);
+   var a=document.createElement("a");a.className="open";a.setAttribute("aria-label","Abrir "+f.name);
    var art=document.createElement("div");art.className="art "+(i%2?"b":"a");
    var d=FICHAS.read(f.id);
-   a.href=sysOf(d).page+"?id="+f.id;   if(d&&typeof d.avatar==="string"&&d.avatar.length<400000&&OKA.test(d.avatar))art.style.background='url("'+d.avatar+'") center/cover';
+   a.href=sysOf(d).page+"?id="+f.id;
+   if(d&&typeof d.avatar==="string"&&d.avatar.length<400000&&OKA.test(d.avatar))art.style.background='url("'+d.avatar+'") center/cover';
    var info=document.createElement("div");info.className="info";
    var s=document.createElement("strong");s.textContent=f.name;
    var sm=document.createElement("small");sm.textContent=sysOf(d).tag;
@@ -192,17 +200,58 @@ function pickSys(){
    });
    c.appendChild(art);c.appendChild(info);c.appendChild(a);c.appendChild(x);box.appendChild(c);
   });
-  var n=document.createElement("button");n.type="button";n.className="card glass new";
-      if(list.length<FICHAS.MAX){
+  if(list.length<FICHAS.MAX){
    var n=document.createElement("button");n.type="button";n.className="card glass new";
    n.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-   n.appendChild(document.createTextNode("Nova ficha ("+list.length+"/"+FICHAS.MAX+")"));
+   n.appendChild(document.createTextNode("Nova ficha"));
    n.addEventListener("click",pickSys);
    box.appendChild(n);
   }
  }
-  window.addEventListener("fichas-sync",render);
+ document.getElementById("fplus").addEventListener("click",pickSys);
+ document.getElementById("qa-ficha").addEventListener("click",pickSys);
  render();
+
+ /* campanhas */
+ function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+ function crow(c){
+  var r=document.createElement("div");r.className="crow";r.style.setProperty("--ch",hue(c.code));
+  var av=document.createElement("div");av.className="cav";av.textContent=(c.name||"C").trim().charAt(0).toUpperCase();
+  var m=document.createElement("div");m.className="cmeta";
+  var s=document.createElement("strong");s.textContent=c.name;
+  var sm=document.createElement("small");sm.textContent="Sala "+c.code+(c.as?" · como "+c.as:"");
+  m.appendChild(s);m.appendChild(sm);
+  var act=document.createElement("div");act.className="cact";
+  function mini(t,cls,fn,label){var b=document.createElement("button");b.type="button";b.className="mini "+(cls||"");b.textContent=t;if(label)b.setAttribute("aria-label",label);b.addEventListener("click",fn);act.appendChild(b)}
+  mini("Abrir","go",function(){CAMPS.open(c.code)});
+  mini("Link","",function(){
+   var u=location.origin+location.pathname.replace(/[^\/]*$/,"")+"campanhas.html?sala="+c.code;
+   if(navigator.clipboard)navigator.clipboard.writeText(u).catch(function(){prompt("Copie:",u)});else prompt("Copie:",u);
+  },"Copiar link da campanha "+c.name);
+  mini("×","",function(){if(confirm("Tirar \""+c.name+"\" desta lista? A campanha em si não é apagada.")){CAMPS.remove(c.code);renderCamps()}},"Tirar "+c.name+" da lista");
+  r.appendChild(av);r.appendChild(m);r.appendChild(act);return r;
+ }
+ function fill(id,nid,items,emptyTxt,cta){
+  var el=document.getElementById(id);el.textContent="";
+  document.getElementById(nid).textContent=items.length;
+  if(!items.length){
+   var e=document.createElement("div");e.className="cempty";var p=document.createElement("span");p.textContent=emptyTxt;e.appendChild(p);
+   if(cta){var a=document.createElement("a");a.className="btn";a.href=cta.h;a.textContent=cta.t;e.appendChild(a)}
+   el.appendChild(e);return;
+  }
+  items.forEach(function(c){el.appendChild(crow(c))});
+ }
+ function renderCamps(){
+  var all=CAMPS.list();
+  fill("l-gm","n-gm",all.filter(function(c){return c.role==="gm"}),"Você ainda não criou nenhuma campanha.",{h:"campanhas.html?nova=1",t:"Criar campanha"});
+  fill("l-pl","n-pl",all.filter(function(c){return c.role!=="gm"}),"Você ainda não entrou em nenhuma campanha.",null);
+ }
+ renderCamps();
+ var jc=document.getElementById("jcode");
+ jc.addEventListener("input",function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"")});
+ document.getElementById("joinf").addEventListener("submit",function(e){
+  e.preventDefault();if(/^[A-Z0-9]{6}$/.test(jc.value))location.href="campanhas.html?sala="+jc.value;else jc.focus();
+ });
 })();
 </script>
 <script type="module" src="usuario.js"></script>
